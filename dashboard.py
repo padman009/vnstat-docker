@@ -58,7 +58,7 @@ def build_nested_stats():
 
 @app.route('/')
 def dashboard():
-    years = int(request.args.get('years', 1))
+    years = max(request.args.get('years', 1, type=int), 1)
     stats_tree = build_nested_stats()
     
     # Считаем реальное количество лет с данными
@@ -91,4 +91,9 @@ if __name__ == '__main__':
         level=getattr(logging, LOG_LEVEL),
         format=LOG_FORMAT
     )
-    app.run(debug=DEBUG, host=WEB_HOST, port=WEB_PORT) 
+    if DEBUG:
+        # Dev-сервер Flask с отладчиком: только для локальной разработки
+        app.run(debug=True, host=WEB_HOST, port=WEB_PORT)
+    else:
+        from waitress import serve
+        serve(app, host=WEB_HOST, port=WEB_PORT) 

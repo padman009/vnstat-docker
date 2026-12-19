@@ -15,7 +15,7 @@
 
 ## Требования
 
-- Python 3.6+
+- Python 3.10+
 - vnStat
 - Flask
 
@@ -55,6 +55,8 @@ VNSTAT_IFACE = "eth0"  # Измените на свой интерфейс
 ```bash
 python dashboard.py
 ```
+
+Приложение запускается через production-сервер waitress. Интерактивный отладчик Flask включается только при `DEBUG = True` в `config.py`; используйте это лишь для локальной разработки.
 
 После запуска откройте в браузере http://localhost:5000
 
